@@ -1,0 +1,148 @@
+{
+  "model_id": "mdl-pwd-pattern",
+  "model_name": "Passphrase Pattern Estimator",
+  "version": "1.0.0",
+  "run_id": "pwd_run_20261226_124222_d8e403",
+  "training_status": "Trained (verified)",
+  "evaluation_date": "2026-12-26",
+  "algorithm": "Multinomial LogisticRegression + StandardScaler (18 pattern/entropy features; exported for zero-transmission in-browser inference)",
+  "classes": [
+    "Very weak",
+    "Weak",
+    "Average",
+    "Strong",
+    "Very strong"
+  ],
+  "dataset": {
+    "name": "PWLDS (Password Weakness and Level Dataset) \u2014 Stratified Uniform Sample",
+    "source_name": "Hugging Face (InfinitodeLTD/PWLDS)",
+    "source_url": "https://huggingface.co/datasets/InfinitodeLTD/PWLDS",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "sample_csv_sha256": "fc78fa39de0525f6139f663831b772483c03e29cb0eb40428bd9d090c518fd0e",
+    "download_date": "2026-12-26T12:41:11Z"
+  },
+  "cleaning": {
+    "raw_rows": 50000,
+    "duplicates_dropped": 47,
+    "unique_passwords_modeled": 49953
+  },
+  "splits": {
+    "strategy": "Stratified 70/15/15",
+    "train": 34967,
+    "validation": 7493,
+    "test": 7493
+  },
+  "baseline": {
+    "name": "Majority-class baseline (5 classes)",
+    "test_accuracy": 0.2002
+  },
+  "metrics": {
+    "validation": {
+      "accuracy": 0.9131,
+      "macro_f1": 0.9113,
+      "within_one_class_acc": 0.9686,
+      "confusion_matrix": [
+        [
+          1494,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1399,
+          11,
+          88,
+          0
+        ],
+        [
+          0,
+          36,
+          1380,
+          84,
+          0
+        ],
+        [
+          0,
+          147,
+          277,
+          1069,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1500
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.9087,
+      "macro_f1": 0.9069,
+      "within_one_class_acc": 0.9686,
+      "confusion_matrix": [
+        [
+          1493,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          1396,
+          24,
+          77,
+          0
+        ],
+        [
+          0,
+          38,
+          1362,
+          100,
+          0
+        ],
+        [
+          0,
+          158,
+          277,
+          1058,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1500
+        ]
+      ]
+    }
+  },
+  "bias_mitigation": "Sampled across 20 evenly spaced HTTP Range windows per official PWLDS class file to eliminate alphabetical prefix bias. Limitation: PWLDS is synthetically generated (privacy-safe; no real user breach corpus). Weights execute locally in browser memory \u2014 passwords never leave the device.",
+  "artifact_bytes": 2046,
+  "artifact_path": "E:\\my projects\\identity-desk\\ml_lab\\artifacts\\pwd_pattern\\pwd_run_20261226_124222_d8e403\\model.joblib",
+  "weights_bytes": 3675,
+  "smoke_checks": [
+    {
+      "label": "Very weak",
+      "expected_score_0_100": 1.4
+    },
+    {
+      "label": "Weak",
+      "expected_score_0_100": 25.0
+    },
+    {
+      "label": "Weak",
+      "expected_score_0_100": 44.0
+    },
+    {
+      "label": "Very strong",
+      "expected_score_0_100": 100.0
+    }
+  ],
+  "random_state": 42
+}

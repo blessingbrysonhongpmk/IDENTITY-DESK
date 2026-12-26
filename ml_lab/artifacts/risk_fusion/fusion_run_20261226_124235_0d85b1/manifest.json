@@ -1,0 +1,124 @@
+{
+  "model_id": "mdl-risk-fusion",
+  "model_name": "Risk Fusion & Explanation Layer",
+  "version": "1.0.0",
+  "run_id": "fusion_run_20261226_124235_0d85b1",
+  "training_status": "Trained (verified)",
+  "evaluation_date": "2026-12-26",
+  "algorithm": "Calibrated Logistic Stacking (URL ML log-odds + 8 deterministic hostname rules) with additive log-odds explanations",
+  "base_model_run_id": "url_run_20261226_112606_abb28f",
+  "dataset": {
+    "name": "PhiUSIIL Phishing URL Dataset",
+    "source_name": "UCI Machine Learning Repository (Dataset ID 967)",
+    "source_url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+website",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "zip_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "download_date": "2026-12-26T11:24:06Z"
+  },
+  "splits": {
+    "strategy": "Meta-fit on held-out PhiUSIIL validation split; evaluated on untouched test split",
+    "meta_train": 32855,
+    "test": 32856
+  },
+  "baselines": {
+    "rules_only_test": {
+      "accuracy": 0.7551,
+      "precision": 0.8416,
+      "recall": 0.4477,
+      "f1": 0.5844,
+      "roc_auc": 0.7406,
+      "brier_score": 0.17475,
+      "log_loss": 0.52175,
+      "confusion_matrix": {
+        "tn": 19154,
+        "fp": 1065,
+        "fn": 6980,
+        "tp": 5657
+      }
+    },
+    "url_ml_only_test": {
+      "accuracy": 0.8809,
+      "precision": 0.9386,
+      "recall": 0.7388,
+      "f1": 0.8268,
+      "roc_auc": 0.922,
+      "brier_score": 0.0915,
+      "log_loss": 0.30061,
+      "confusion_matrix": {
+        "tn": 19608,
+        "fp": 611,
+        "fn": 3301,
+        "tp": 9336
+      }
+    }
+  },
+  "metrics": {
+    "test": {
+      "accuracy": 0.8809,
+      "precision": 0.9266,
+      "recall": 0.7499,
+      "f1": 0.8289,
+      "roc_auc": 0.9224,
+      "brier_score": 0.09112,
+      "log_loss": 0.29907,
+      "confusion_matrix": {
+        "tn": 19468,
+        "fp": 751,
+        "fn": 3161,
+        "tp": 9476
+      }
+    }
+  },
+  "feature_weights": [
+    {
+      "feature": "url_ml_logit",
+      "label": "Lexical URL ML score (log-odds)",
+      "std_coef": 4.3556
+    },
+    {
+      "feature": "rule_deep_subdomain",
+      "label": "Deep subdomain (\u22652 extra labels)",
+      "std_coef": -0.2742
+    },
+    {
+      "feature": "rule_high_digits",
+      "label": "Elevated digit ratio (>15%)",
+      "std_coef": -0.134
+    },
+    {
+      "feature": "rule_long_host",
+      "label": "Long hostname (>30 chars)",
+      "std_coef": 0.0696
+    },
+    {
+      "feature": "rule_is_ipv4",
+      "label": "Raw IPv4 host rule",
+      "std_coef": 0.0572
+    },
+    {
+      "feature": "rule_has_punycode",
+      "label": "Punycode / IDN label (xn--)",
+      "std_coef": 0.0534
+    },
+    {
+      "feature": "rule_suspicious_kw",
+      "label": "Security/credential keyword in host",
+      "std_coef": -0.0449
+    },
+    {
+      "feature": "rule_has_hyphen",
+      "label": "Hyphenated hostname",
+      "std_coef": -0.014
+    },
+    {
+      "feature": "rule_high_entropy",
+      "label": "High hostname entropy (>3.6 bits/char)",
+      "std_coef": -0.0116
+    }
+  ],
+  "bias_mitigation": "Fit strictly on held-out validation predictions from mdl-url-lexical (never on its training split) and evaluated on the untouched test split. Reports Brier score and log loss honestly alongside rules-only and URL-ML-only baselines. Note: channel fusion covers URL ML + hostname rules; QR image and password inputs stay isolated for privacy and domain integrity.",
+  "artifact_bytes": 1123,
+  "artifact_path": "E:\\my projects\\identity-desk\\ml_lab\\artifacts\\risk_fusion\\fusion_run_20261226_124235_0d85b1\\model.joblib",
+  "smoke_prob": 0.97025,
+  "random_state": 42
+}

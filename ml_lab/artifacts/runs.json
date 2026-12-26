@@ -1,0 +1,98 @@
+[
+  {
+    "run_id": "run_20261226_110534_bb8bce",
+    "status": "trained",
+    "model_name": "RandomForestRegressor",
+    "baseline_name": "Last-Observation Persistence (y[t-1])",
+    "target_unit": "Wh",
+    "hyperparams": {
+      "n_estimators": 80,
+      "max_depth": 16,
+      "min_samples_leaf": 2,
+      "random_state": 42
+    },
+    "splits": {
+      "train": {
+        "rows": 13713,
+        "pct": 70.0,
+        "start": "2016-01-12 17:00:00",
+        "end": "2016-04-16 22:20:00"
+      },
+      "validation": {
+        "rows": 2939,
+        "pct": 15.0,
+        "start": "2016-04-16 22:30:00",
+        "end": "2016-05-07 08:10:00"
+      },
+      "test": {
+        "rows": 2939,
+        "pct": 15.0,
+        "start": "2016-05-07 08:20:00",
+        "end": "2016-05-27 18:00:00"
+      }
+    },
+    "metrics": {
+      "unit": "Wh",
+      "validation": {
+        "baseline_mae": 25.781,
+        "baseline_rmse": 65.502,
+        "rf_mae": 32.802,
+        "rf_rmse": 64.955,
+        "mae_delta_vs_baseline": 7.022,
+        "rmse_delta_vs_baseline": -0.547
+      },
+      "test": {
+        "baseline_mae": 26.723,
+        "baseline_rmse": 66.786,
+        "rf_mae": 40.558,
+        "rf_rmse": 74.411,
+        "mae_delta_vs_baseline": 13.835,
+        "rmse_delta_vs_baseline": 7.625,
+        "rf_beats_baseline_mae": false,
+        "rf_beats_baseline_rmse": false
+      }
+    },
+    "feature_importances": [
+      {
+        "feature": "target_lag_1",
+        "importance": 0.6504
+      },
+      {
+        "feature": "target_lag_2",
+        "importance": 0.0385
+      },
+      {
+        "feature": "target_roll_mean_18",
+        "importance": 0.0243
+      },
+      {
+        "feature": "hour_sin",
+        "importance": 0.022
+      },
+      {
+        "feature": "hour_cos",
+        "importance": 0.0193
+      },
+      {
+        "feature": "target_roll_std_6",
+        "importance": 0.0182
+      },
+      {
+        "feature": "target_roll_mean_6",
+        "importance": 0.0175
+      },
+      {
+        "feature": "target_lag_12",
+        "importance": 0.0161
+      }
+    ],
+    "feature_count": 26,
+    "dataset_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+    "artifact_loadable": true,
+    "artifact_bytes": 4134633,
+    "artifact_path": "ml_lab/artifacts/run_20261226_110534_bb8bce/model.joblib",
+    "started_at": "2026-12-26T11:05:34Z",
+    "completed_at": "2026-12-26T11:05:50Z",
+    "error": null
+  }
+]

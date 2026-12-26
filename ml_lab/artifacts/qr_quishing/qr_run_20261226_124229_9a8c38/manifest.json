@@ -1,0 +1,89 @@
+{
+  "model_id": "mdl-qr-tamper",
+  "model_name": "QR Tampering / Quishing Detector",
+  "version": "1.0.0",
+  "run_id": "qr_run_20261226_124229_9a8c38",
+  "training_status": "Trained (verified)",
+  "evaluation_date": "2026-12-26",
+  "algorithm": "Decode-then-classify LogisticRegression (char TF-IDF 3\u20135 + 16 URL features); OpenCV structural image baseline evaluated separately",
+  "positive_class": "quishing / phishing QR payload (label == 1)",
+  "dataset": {
+    "name": "Quishing Benchmark",
+    "source_name": "Zenodo (DOI 10.5281/zenodo.21242141)",
+    "source_url": "https://zenodo.org/records/21242141",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "zip_sha256": "3e248f6a668195c3aab4824e3c133e60c39c95e0ac228bff497e4f7732305269",
+    "download_date": "2026-12-26T12:39:11Z"
+  },
+  "cleaning": {
+    "raw_rows": 1853,
+    "missing_images_dropped": 0,
+    "valid_photos_modeled": 1853,
+    "unique_qr_codes": 1099,
+    "phishing_photos": 914,
+    "benign_photos": 939
+  },
+  "splits": {
+    "strategy": "Group-disjoint by code_id (70/15/15; zero phoneA/phoneB pair overlap)",
+    "train": 1295,
+    "validation": 279,
+    "test": 279
+  },
+  "baseline": {
+    "name": "Majority-class baseline",
+    "test_accuracy": 0.4839,
+    "image_only_structural_test": {
+      "accuracy": 0.4444,
+      "precision": 0.4567,
+      "recall": 0.4028,
+      "f1": 0.428,
+      "roc_auc": 0.4354,
+      "confusion_matrix": {
+        "tn": 66,
+        "fp": 69,
+        "fn": 86,
+        "tp": 58
+      }
+    }
+  },
+  "metrics": {
+    "validation": {
+      "accuracy": 0.7527,
+      "precision": 0.7797,
+      "recall": 0.6815,
+      "f1": 0.7273,
+      "roc_auc": 0.8613,
+      "confusion_matrix": {
+        "tn": 118,
+        "fp": 26,
+        "fn": 43,
+        "tp": 92
+      }
+    },
+    "test": {
+      "accuracy": 0.7133,
+      "precision": 0.8019,
+      "recall": 0.5903,
+      "f1": 0.68,
+      "roc_auc": 0.8478,
+      "confusion_matrix": {
+        "tn": 114,
+        "fp": 21,
+        "fn": 59,
+        "tp": 85
+      }
+    },
+    "per_corpus_test_auc": {
+      "kaggle": 0.7144,
+      "phishstorm": 0.9002,
+      "phiusiil": 0.8579
+    }
+  },
+  "bias_mitigation": "Grouped by code_id so phoneA and phoneB photographs of the same QR never cross splits. Scheme and 'www.' prefix stripped from decoded URLs before classification. Consistent with the Quishing Benchmark paper, image-only structural features perform near chance on real photographs (reported honestly in baseline.image_only_structural_test); physical sticker-overlay tampering is NOT reliably detectable without decoding.",
+  "artifact_bytes": 148766,
+  "artifact_path": "E:\\my projects\\identity-desk\\ml_lab\\artifacts\\qr_quishing\\qr_run_20261226_124229_9a8c38\\model.joblib",
+  "image_baseline_bytes": 1128,
+  "smoke_url": "http://198.51.100.24:8080/signin?verify=account",
+  "smoke_quishing_prob": 0.99878,
+  "random_state": 42
+}

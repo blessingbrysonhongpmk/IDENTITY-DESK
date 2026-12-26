@@ -1,0 +1,19 @@
+{
+  "name": "Appliances Energy Prediction",
+  "source_name": "UCI Machine Learning Repository (Dataset ID 374)",
+  "source_url": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+  "download_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00374/energydata_complete.csv",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "citation": "Candanedo, L. M., Feldheim, V., & Deramaix, D. (2017). Data driven prediction models of energy use of appliances in a low-energy house. Energy and Buildings, 140, 81-97.",
+  "download_date": "2026-12-26T11:01:52Z",
+  "file_name": "energydata_complete.csv",
+  "file_bytes": 11979363,
+  "sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+  "target_column": "Appliances",
+  "target_unit": "Wh",
+  "sampling_interval": "10 minutes",
+  "raw_rows": 19735,
+  "raw_columns": 29,
+  "date_range_start": "2016-01-11 17:00:00",
+  "date_range_end": "2016-05-27 18:00:00"
+}
